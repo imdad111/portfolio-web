@@ -6,11 +6,19 @@
 <meta name="theme-color" content="#6b0912">
 <title>Alex Rivera – Web Developer & Designer</title>
 <meta name="description" content="Scrapbook-style portfolio of Alex Rivera, a web developer and designer.">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  /* Adds the reveal animation, and removes it again if the scripts fail, so content is never stuck hidden. */
+  document.documentElement.classList.add('js');
+  setTimeout(function(){ if(!window.App||!App.ready) document.documentElement.classList.remove('js'); },4000);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -18,10 +26,11 @@
 <symbol id="spider" viewBox="0 0 100 100"><g fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round"><path d="M40 50Q20 36 8 50M40 56Q16 54 6 70M42 62Q22 72 14 92M45 66Q36 84 32 98M60 50Q80 36 92 50M60 56Q84 54 94 70M58 62Q78 72 86 92M55 66Q64 84 68 98"/></g><ellipse cx="50" cy="60" rx="14" ry="19" fill="#111"/><circle cx="50" cy="37" r="9" fill="#111"/><path d="M50 52l4 8-4 8-4-8z" fill="#d1121f"/></symbol>
 <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.5l3 7 7.5.6-5.7 5 1.8 7.4L12 17.5 5.4 21.5l1.8-7.4-5.7-5L9 8.5z" fill="currentColor" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></symbol>
 </defs></svg>
+
 <header id="header">
   <div class="in">
     <a href="#top" class="logo">Alex<b>Rivera</b></a>
-    <button class="menu-btn" id="menu" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <button class="menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
     <nav id="nav" aria-label="Main">
       <a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact" class="nav-cta">Hire me</a>
     </nav>
@@ -29,6 +38,7 @@
 </header>
 
 <main>
+<!-- HERO -->
 <section class="hero" id="top">
   <svg class="deco web wa" aria-hidden="true"><use href="#web"/></svg>
   <svg class="deco web wb" aria-hidden="true"><use href="#web"/></svg>
@@ -36,7 +46,7 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="note-hand rv">hello, i’m</p>
-      <h1 class="rv" style="--d:.08s">Imdadur <em>Rahaman</em></h1>
+      <h1 class="rv" style="--d:.08s">Alex <em>Rivera</em></h1>
       <p class="role rv" style="--d:.14s">web developer <span>+</span> designer</p>
       <p class="lead rv" style="--d:.2s">I turn rough ideas into bold, fast, accessible websites for startups, studios and small businesses. Scroll down and have a look around my scrapbook.</p>
       <div class="cta rv" style="--d:.26s"><a class="btn red" href="#work">See my work</a><a class="btn" href="#contact">Say hello</a></div>
@@ -51,8 +61,9 @@
 </section>
 <div class="tear" aria-hidden="true"></div>
 
-<div class="ticker" aria-hidden="true"><div class="belt"><span>Web design</span><svg class="s"><use href="#star"/></svg><span>Front end</span><svg class="s"><use href="#star"/></svg><span>Brand</span><svg class="s"><use href="#star"/></svg><span>UI/UX</span><svg class="s"><use href="#star"/></svg><span>Performance</span><svg class="s"><use href="#star"/></svg><span>Accessibility</span><svg class="s"><use href="#star"/></svg><span>Motion</span><svg class="s"><use href="#star"/></svg><span>Web design</span><svg class="s"><use href="#star"/></svg><span>Front end</span><svg class="s"><use href="#star"/></svg><span>Brand</span><svg class="s"><use href="#star"/></svg><span>UI/UX</span><svg class="s"><use href="#star"/></svg><span>Performance</span><svg class="s"><use href="#star"/></svg><span>Accessibility</span><svg class="s"><use href="#star"/></svg><span>Motion</span><svg class="s"><use href="#star"/></svg></div></div>
+<div class="ticker" aria-hidden="true"><div class="belt" data-mount="ticker"></div></div>
 
+<!-- ABOUT -->
 <section id="about" class="sec">
   <div class="wrap">
     <h2 class="title rv">about <span class="marker">me</span></h2>
@@ -62,35 +73,29 @@
         <p>I care about the small things: clear writing, sensible layouts, keyboard support and pages that work on a cheap phone with a slow connection.</p>
         <p class="scribble">outside work: hiking, photos &amp; fixing my sourdough ✦</p>
       </article>
-      <div class="stubs">
-        <div class="stub rv" style="--d:.05s"><b><span data-count="6">6</span>+</b><small>years on the web</small></div>
-        <div class="stub rv" style="--d:.13s"><b><span data-count="40">40</span>+</b><small>projects shipped</small></div>
-        <div class="stub rv" style="--d:.21s"><b><span data-count="99">99</span></b><small>avg. Lighthouse score</small></div>
-      </div>
+      <div class="stubs" data-mount="stats"></div>
     </div>
   </div>
 </section>
 
+<!-- WORK -->
 <section id="work" class="sec work">
   <div class="wrap">
     <h2 class="title rv">selected <span class="marker">work</span></h2>
-    <div class="panels">
-<article class="panel rv" data-tilt><div class="pic"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="h1" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.7" fill="#000" fill-opacity=".2"/></pattern></defs><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b0912"/><stop offset="1" stop-color="#ff7a3d"/></linearGradient></defs><rect width="400" height="240" fill="url(#s1)"/><circle cx="290" cy="90" r="46" fill="#faf6ea"/><rect x="0" y="105" width="35" height="135" fill="#111"/><rect x="6" y="151" width="5" height="7" fill="#ffd23f"/><rect x="18" y="151" width="5" height="7" fill="#ffd23f"/><rect x="18" y="169" width="5" height="7" fill="#ffd23f"/><rect x="6" y="187" width="5" height="7" fill="#ffd23f"/><rect x="36" y="99" width="35" height="141" fill="#111"/><rect x="42" y="109" width="5" height="7" fill="#ffd23f"/><rect x="54" y="127" width="5" height="7" fill="#ffd23f"/><rect x="54" y="145" width="5" height="7" fill="#ffd23f"/><rect x="54" y="163" width="5" height="7" fill="#ffd23f"/><rect x="42" y="199" width="5" height="7" fill="#ffd23f"/><rect x="76" y="124" width="46" height="116" fill="#111"/><rect x="94" y="134" width="5" height="7" fill="#ffd23f"/><rect x="82" y="152" width="5" height="7" fill="#ffd23f"/><rect x="106" y="152" width="5" height="7" fill="#ffd23f"/><rect x="106" y="206" width="5" height="7" fill="#ffd23f"/><rect x="82" y="224" width="5" height="7" fill="#ffd23f"/><rect x="106" y="224" width="5" height="7" fill="#ffd23f"/><rect x="124" y="95" width="47" height="145" fill="#111"/><rect x="154" y="105" width="5" height="7" fill="#ffd23f"/><rect x="154" y="123" width="5" height="7" fill="#ffd23f"/><rect x="130" y="159" width="5" height="7" fill="#ffd23f"/><rect x="142" y="159" width="5" height="7" fill="#ffd23f"/><rect x="154" y="177" width="5" height="7" fill="#ffd23f"/><rect x="130" y="195" width="5" height="7" fill="#ffd23f"/><rect x="154" y="195" width="5" height="7" fill="#ffd23f"/><rect x="154" y="213" width="5" height="7" fill="#ffd23f"/><rect x="175" y="110" width="38" height="130" fill="#111"/><rect x="181" y="156" width="5" height="7" fill="#ffd23f"/><rect x="193" y="156" width="5" height="7" fill="#ffd23f"/><rect x="193" y="174" width="5" height="7" fill="#ffd23f"/><rect x="181" y="192" width="5" height="7" fill="#ffd23f"/><rect x="193" y="210" width="5" height="7" fill="#ffd23f"/><rect x="181" y="228" width="5" height="7" fill="#ffd23f"/><rect x="215" y="163" width="39" height="77" fill="#111"/><rect x="255" y="125" width="37" height="115" fill="#111"/><rect x="273" y="153" width="5" height="7" fill="#ffd23f"/><rect x="261" y="189" width="5" height="7" fill="#ffd23f"/><rect x="273" y="207" width="5" height="7" fill="#ffd23f"/><rect x="297" y="103" width="39" height="137" fill="#111"/><rect x="327" y="113" width="5" height="7" fill="#ffd23f"/><rect x="303" y="131" width="5" height="7" fill="#ffd23f"/><rect x="303" y="149" width="5" height="7" fill="#ffd23f"/><rect x="303" y="167" width="5" height="7" fill="#ffd23f"/><rect x="327" y="167" width="5" height="7" fill="#ffd23f"/><rect x="327" y="185" width="5" height="7" fill="#ffd23f"/><rect x="327" y="203" width="5" height="7" fill="#ffd23f"/><rect x="327" y="221" width="5" height="7" fill="#ffd23f"/><rect x="337" y="78" width="48" height="162" fill="#111"/><rect x="343" y="88" width="5" height="7" fill="#ffd23f"/><rect x="355" y="88" width="5" height="7" fill="#ffd23f"/><rect x="355" y="106" width="5" height="7" fill="#ffd23f"/><rect x="367" y="124" width="5" height="7" fill="#ffd23f"/><rect x="367" y="142" width="5" height="7" fill="#ffd23f"/><rect x="355" y="160" width="5" height="7" fill="#ffd23f"/><rect x="343" y="178" width="5" height="7" fill="#ffd23f"/><rect x="367" y="178" width="5" height="7" fill="#ffd23f"/><rect x="355" y="196" width="5" height="7" fill="#ffd23f"/><rect x="367" y="214" width="5" height="7" fill="#ffd23f"/><rect x="355" y="232" width="5" height="7" fill="#ffd23f"/><rect x="389" y="127" width="32" height="113" fill="#111"/><rect x="395" y="137" width="5" height="7" fill="#ffd23f"/><rect x="395" y="155" width="5" height="7" fill="#ffd23f"/><rect x="407" y="155" width="5" height="7" fill="#ffd23f"/><rect x="395" y="209" width="5" height="7" fill="#ffd23f"/><rect x="407" y="209" width="5" height="7" fill="#ffd23f"/><rect width="400" height="240" fill="url(#h1)"/></svg><span class="no">#1</span></div><div class="cap"><span class="meta">Web app · 2025</span><h3>Fieldnotes</h3><p>A note-taking app for researchers that links ideas together automatically. I designed the interface and built the front end, cutting the time to find a note by half.</p><ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li></ul><a class="more" href="#">View case study <span aria-hidden="true">→</span></a></div></article>
-<article class="panel rv" data-tilt><div class="pic"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="h2" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.7" fill="#000" fill-opacity=".2"/></pattern></defs><rect width="400" height="240" fill="#1d3fd8"/><use href="#web" x="-10" y="-10" width="330" height="330" color="#fff" opacity=".85"/><rect x="230" y="110" width="90" height="80" rx="10" fill="#faf6ea" stroke="#111" stroke-width="5"/><path d="M320 125h22a16 16 0 010 36h-22" fill="none" stroke="#111" stroke-width="5"/><path d="M250 90q-10-14 0-26t0-24M280 92q-10-14 0-26t0-24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="190" r="18" fill="#ffd23f" stroke="#111" stroke-width="4"/><rect width="400" height="240" fill="url(#h2)"/></svg><span class="no">#2</span></div><div class="cap"><span class="meta">Online shop · 2024</span><h3>Harbor Coffee</h3><p>A fast online store for a local roaster. Subscriptions and a simpler checkout lifted repeat orders by 35% in three months.</p><ul class="tags"><li>Shopify</li><li>Liquid</li><li>JavaScript</li></ul><a class="more" href="#">Visit site <span aria-hidden="true">→</span></a></div></article>
-<article class="panel rv" data-tilt><div class="pic"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="h3" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.7" fill="#000" fill-opacity=".2"/></pattern></defs><rect width="400" height="240" fill="#d1121f"/><circle cx="330" cy="50" r="70" fill="#8f0f1a"/><rect x="50" y="140" width="34" height="60" fill="#faf6ea" stroke="#111" stroke-width="4"/><rect x="102" y="90" width="34" height="110" fill="#faf6ea" stroke="#111" stroke-width="4"/><rect x="154" y="120" width="34" height="80" fill="#faf6ea" stroke="#111" stroke-width="4"/><rect x="206" y="50" width="34" height="150" fill="#faf6ea" stroke="#111" stroke-width="4"/><rect x="258" y="80" width="34" height="120" fill="#faf6ea" stroke="#111" stroke-width="4"/><rect x="310" y="30" width="34" height="170" fill="#faf6ea" stroke="#111" stroke-width="4"/><path d="M30 130L110 80 190 110 270 40 370 70" stroke="#111" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect width="400" height="240" fill="url(#h3)"/></svg><span class="no">#3</span></div><div class="cap"><span class="meta">Dashboard · 2024</span><h3>Pulse</h3><p>An analytics dashboard that turns thousands of daily events into clear charts, with keyboard navigation and screen reader summaries.</p><ul class="tags"><li>Vue</li><li>D3</li><li>PostgreSQL</li></ul><a class="more" href="#">View case study <span aria-hidden="true">→</span></a></div></article>
-<article class="panel rv" data-tilt><div class="pic"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="h4" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.7" fill="#000" fill-opacity=".2"/></pattern></defs><rect width="400" height="240" fill="#faf6ea"/><path d="M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400M40 0V240M80 0V240M120 0V240M160 0V240M200 0V240M240 0V240M280 0V240M320 0V240M360 0V240" stroke="#1d3fd8" stroke-opacity=".18"/><path d="M30 190C90 120 140 210 200 140S300 80 370 50" stroke="#111" stroke-width="5" stroke-dasharray="4 12" fill="none" stroke-linecap="round"/><path d="M370 20a22 22 0 00-22 22c0 18 22 40 22 40s22-22 22-40a22 22 0 00-22-22z" fill="#d1121f" stroke="#111" stroke-width="5"/><circle cx="370" cy="42" r="8" fill="#faf6ea"/><path d="M90 90l40-50 40 50z" fill="#1d3fd8" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M150 100l30-36 30 36z" fill="#34a853" stroke="#111" stroke-width="5" stroke-linejoin="round"/><rect width="400" height="240" fill="url(#h4)"/></svg><span class="no">#4</span></div><div class="cap"><span class="meta">Mobile website · 2023</span><h3>Trailhead</h3><p>A hiking guide that works offline. Trail maps, elevation profiles and saved routes load instantly, even deep in the mountains.</p><ul class="tags"><li>PWA</li><li>Mapbox</li><li>Service workers</li></ul><a class="more" href="#">Visit site <span aria-hidden="true">→</span></a></div></article>
-    </div>
+    <div class="panels" data-mount="projects"></div>
   </div>
 </section>
 
+<!-- SKILLS -->
 <section id="skills" class="sec">
   <div class="wrap">
     <h2 class="title rv">what i <span class="marker">do</span></h2>
-    <div class="notes"><article class="note k1 rv" style="--d:0.0s"><span class="tape"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><h3>Design</h3><p>Interfaces, prototypes, design systems and brand identity in Figma.</p></article><article class="note k2 rv" style="--d:0.08s"><span class="tape"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg><h3>Front end</h3><p>Responsive, accessible and quick to load, in HTML, CSS, React and Vue.</p></article><article class="note k3 rv" style="--d:0.16s"><span class="tape"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg><h3>Back end</h3><p>Node.js, REST and GraphQL APIs, PostgreSQL and cloud hosting.</p></article><article class="note k4 rv" style="--d:0.24s"><span class="tape"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><h3>Performance</h3><p>Core Web Vitals fixes and SEO improvements you can measure.</p></article></div>
-    <ul class="chips rv"><li class="chip c0">HTML</li><li class="chip c1">CSS</li><li class="chip c2">JavaScript</li><li class="chip c3">React</li><li class="chip c0">Vue</li><li class="chip c1">Node.js</li><li class="chip c2">Figma</li><li class="chip c3">Accessibility</li><li class="chip c0">SEO</li><li class="chip c1">Git</li></ul>
+    <div class="notes" data-mount="skills"></div>
+    <ul class="chips rv" data-mount="chips"></ul>
   </div>
 </section>
 
+<!-- CONTACT -->
 <div class="tear red" aria-hidden="true"></div>
 <section id="contact" class="contact">
   <svg class="deco web wa" aria-hidden="true"><use href="#web"/></svg>
@@ -99,17 +104,33 @@
   <div class="wrap contact-grid">
     <div class="contact-copy rv">
       <p class="note-hand">got a project?</p>
-      <h2>Let’s make something <em>great.</em></h2>
+      <h2 id="contact-title">Let’s make something <em>great.</em></h2>
       <p>Send me a message and I’ll reply within two working days.</p>
-      <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+      <a class="mail" href="mailto:hello@example.com" data-bind-mail>hello@example.com</a>
     </div>
-    <form id="form" class="letter rv" style="--d:.1s" novalidate>
+
+    <!-- Reusable AJAX form: any <form data-ajax-form> gets validation + sending without a page refresh.
+         Rules go in data-rule on each field: required | min:N | max:N | email -->
+    <form class="letter rv" style="--d:.1s" data-ajax-form novalidate aria-labelledby="contact-title">
       <span class="tape"></span>
-      <label>Name <input id="name" name="name" autocomplete="name" required></label>
-      <label>Email <input id="email" name="email" type="email" autocomplete="email" required></label>
-      <label>Message <textarea id="message" name="message" rows="4" required></textarea></label>
-      <button class="btn red" type="submit">Send it</button>
-      <p id="msg" role="status" aria-live="polite"></p>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" data-rule="required|min:2|max:80" aria-describedby="f-name-err" aria-invalid="false">
+        <small class="field-error" id="f-name-err" role="alert"></small>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" data-rule="required|email|max:120" aria-describedby="f-email-err" aria-invalid="false">
+        <small class="field-error" id="f-email-err" role="alert"></small>
+      </div>
+      <div class="field">
+        <label for="f-message">Message</label>
+        <textarea id="f-message" name="message" rows="4" data-rule="required|min:10|max:2000" aria-describedby="f-message-err" aria-invalid="false"></textarea>
+        <small class="field-error" id="f-message-err" role="alert"></small>
+      </div>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn red" type="submit"><span class="btn-label">Send it</span></button>
+      <p class="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -118,10 +139,19 @@
 <footer>
   <svg class="deco web wa" aria-hidden="true"><use href="#web"/></svg>
   <div class="wrap foot">
-    <span>© <span id="year"></span> Alex Rivera</span>
-    <span class="links"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Dribbble</a></span>
+    <span>© <span data-bind-year></span> <span data-bind="profile.name">Alex Rivera</span></span>
+    <span class="links" data-mount="social"></span>
   </div>
 </footer>
-<script src="script.js"></script>
+
+<noscript><p style="padding:1rem;text-align:center">This portfolio needs JavaScript to show projects and the contact form. Email: hello@example.com</p></noscript>
+
+<script src="js/config.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/core.js" defer></script>
+<script src="js/render.js" defer></script>
+<script src="js/ui.js" defer></script>
+<script src="js/forms.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

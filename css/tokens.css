@@ -1,0 +1,19 @@
+/* Design tokens: change look & feel here only */
+:root {
+  --paper: #f1e9d8;
+  --cream: #faf6ea;
+  --ink: #141414;
+  --red: #d1121f;
+  --deep: #6b0912;
+  --blue: #1d3fd8;
+  --kraft: #c9ad82;
+  --yellow: #ffd23f;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --marker: 'Permanent Marker', 'Comic Sans MS', cursive;
+  --comic: 'Bangers', Impact, sans-serif;
+  --body: 'Karla', system-ui, sans-serif;
+  --pad: 1.25rem;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --hard: 5px 5px 0 var(--ink);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

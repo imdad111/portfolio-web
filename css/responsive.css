@@ -1,0 +1,189 @@
+/* Responsive overrides (mobile first: base styles are for phones) */
+/* Tablet */
+@media(min-width:640px) {
+  :root {
+    --pad: 2rem
+  }
+
+  .notes {
+    grid-template-columns: 1fr 1fr
+  }
+
+  .stubs {
+    grid-template-columns: repeat(3, 1fr)
+  }
+
+  .stub {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.4rem
+  }
+
+  .stub small {
+    text-align: left
+  }
+
+  .panels {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.4rem
+  }
+
+  .panel:nth-child(even) {
+    margin-top: 3.5rem
+  }
+}
+
+/* Desktop */
+@media(min-width:960px) {
+  header .in {
+    height: 4.6rem
+  }
+
+  .menu-btn {
+    display: none
+  }
+
+  nav {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    clip-path: none;
+    visibility: visible
+  }
+
+  nav a {
+    padding: .4rem .9rem;
+    font-size: 1.3rem;
+    border: 0;
+    position: relative
+  }
+
+  nav a:not(.nav-cta)::after {
+    content: "";
+    position: absolute;
+    left: .9rem;
+    right: .9rem;
+    bottom: 0;
+    height: 3px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform .3s var(--ease)
+  }
+
+  nav a:hover::after,
+  nav a.active::after {
+    transform: scaleX(1)
+  }
+
+  nav a:hover {
+    color: inherit
+  }
+
+  nav .nav-cta {
+    margin: 0 0 0 .8rem;
+    padding: .4rem 1.2rem;
+    box-shadow: 3px 3px 0 var(--ink);
+    rotate: -2deg
+  }
+
+  .hero {
+    padding: 9rem 0 7rem
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.25fr .75fr;
+    align-items: center;
+    gap: 3rem
+  }
+
+  .polaroid {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto
+  }
+
+  .cta .btn {
+    flex: 0 0 auto
+  }
+
+  .about-grid {
+    grid-template-columns: 1.3fr .7fr;
+    align-items: center;
+    gap: 3rem
+  }
+
+  .stubs {
+    grid-template-columns: 1fr
+  }
+
+  .stub {
+    flex-direction: row;
+    align-items: center
+  }
+
+  .stub small {
+    text-align: right
+  }
+
+  .notes {
+    grid-template-columns: repeat(4, 1fr)
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem
+  }
+
+  .wa {
+    width: 380px
+  }
+
+  .wb {
+    width: 340px
+  }
+}
+
+@media(min-width:1200px) {
+  .panels {
+    gap: 3rem
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important
+  }
+
+  .js .rv {
+    opacity: 1;
+    translate: none;
+    scale: 1
+  }
+
+  .pop {
+    display: none
+  }
+}
+
+@media(min-width:960px) {
+  .hang {
+    right: 27%
+  }
+
+  .hang.h2 {
+    right: auto;
+    left: 10%
+  }
+}
